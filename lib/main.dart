@@ -3,6 +3,9 @@ import 'core/routes/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:language_learning_app/firebase_options.dart';
+import 'package:provider/provider.dart';
+
+import 'features/auth/presentation/provider/auth_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,11 +18,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      title: 'Language Learning App',
-      theme: AppTheme.lightTheme,
-      routerConfig: AppRouter.router,
+    return MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => AuthProvider())],
+
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        title: 'Language Learning App',
+        theme: AppTheme.lightTheme,
+        routerConfig: AppRouter.router,
+      ),
     );
   }
 }
