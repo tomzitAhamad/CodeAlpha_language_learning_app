@@ -8,6 +8,7 @@ import 'features/vocabulary/presentation/provider/vocabulary_provider.dart';
 import 'features/auth/presentation/provider/auth_provider.dart';
 import 'features/flashcard/presentation/provider/flashcard_provider.dart';
 import 'features/quiz/presentation/provider/quiz_provider.dart';
+import 'features/progress/presentation/provider/progress_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +33,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => VocabularyProvider()),
         ChangeNotifierProvider(create: (_) => FlashcardProvider()),
         ChangeNotifierProvider(create: (_) => QuizProvider()),
+        ChangeNotifierProvider(create: (_) => ProgressProvider()),
       ],
 
       child: MaterialApp.router(

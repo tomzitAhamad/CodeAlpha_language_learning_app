@@ -100,6 +100,20 @@ class HomeScreen extends StatelessWidget {
                 child: const Text("Start Quiz"),
               ),
             ),
+            const SizedBox(height: 20),
+
+            SizedBox(
+              width: double.infinity,
+              height: 55,
+
+              child: ElevatedButton(
+                onPressed: () {
+                  context.push('/progress');
+                },
+
+                child: const Text("View Progress"),
+              ),
+            ),
           ],
         ),
       ),
