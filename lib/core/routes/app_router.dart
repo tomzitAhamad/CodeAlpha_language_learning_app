@@ -5,6 +5,7 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/vocabulary/presentation/screens/vocabulary_screen.dart';
 import '../../features/flashcard/presentation/screens/flashcard_screen.dart';
+import '../../features/quiz/presentation/screens/quiz_screen.dart';
 
 class AppRouter {
   static final router = GoRouter(
@@ -25,6 +26,7 @@ class AppRouter {
         path: '/flashcards',
         builder: (context, state) => const FlashcardScreen(),
       ),
+      GoRoute(path: '/quiz', builder: (context, state) => const QuizScreen()),
     ],
   );
 }
