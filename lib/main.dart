@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'features/vocabulary/presentation/provider/vocabulary_provider.dart';
 import 'features/auth/presentation/provider/auth_provider.dart';
+import 'features/flashcard/presentation/provider/flashcard_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,6 +14,7 @@ void main() async {
   await Firebase.initializeApp();
 
   await Hive.initFlutter();
+  await Hive.openBox('learned_words');
 
   runApp(const MyApp());
 }
@@ -26,6 +28,7 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => VocabularyProvider()),
+        ChangeNotifierProvider(create: (_) => FlashcardProvider()),
       ],
 
       child: MaterialApp.router(

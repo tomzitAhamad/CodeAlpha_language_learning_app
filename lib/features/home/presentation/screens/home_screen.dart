@@ -71,6 +71,20 @@ class HomeScreen extends StatelessWidget {
                 child: const Text("Start Learning"),
               ),
             ),
+            const SizedBox(height: 20),
+
+            SizedBox(
+              width: double.infinity,
+              height: 55,
+
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/flashcards');
+                },
+
+                child: const Text("Practice Flashcards"),
+              ),
+            ),
           ],
         ),
       ),

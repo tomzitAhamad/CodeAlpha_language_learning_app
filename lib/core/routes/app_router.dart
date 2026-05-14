@@ -4,6 +4,7 @@ import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/vocabulary/presentation/screens/vocabulary_screen.dart';
+import '../../features/flashcard/presentation/screens/flashcard_screen.dart';
 
 class AppRouter {
   static final router = GoRouter(
@@ -19,6 +20,10 @@ class AppRouter {
       GoRoute(
         path: '/vocabulary',
         builder: (context, state) => const VocabularyScreen(),
+      ),
+      GoRoute(
+        path: '/flashcards',
+        builder: (context, state) => const FlashcardScreen(),
       ),
     ],
   );
