@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -65,7 +66,7 @@ class HomeScreen extends StatelessWidget {
 
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.pushNamed(context, '/vocabulary');
+                  context.push('/vocabulary');
                 },
 
                 child: const Text("Start Learning"),
@@ -79,7 +80,7 @@ class HomeScreen extends StatelessWidget {
 
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.pushNamed(context, '/flashcards');
+                  context.push('/flashcards');
                 },
 
                 child: const Text("Practice Flashcards"),
@@ -93,7 +94,7 @@ class HomeScreen extends StatelessWidget {
 
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.pushNamed(context, '/quiz');
+                  context.push('/quiz');
                 },
 
                 child: const Text("Start Quiz"),
