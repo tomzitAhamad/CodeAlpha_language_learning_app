@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/vocabulary/presentation/screens/vocabulary_screen.dart';
 
 class AppRouter {
   static final router = GoRouter(
@@ -14,6 +15,10 @@ class AppRouter {
       GoRoute(
         path: '/register',
         builder: (context, state) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: '/vocabulary',
+        builder: (context, state) => const VocabularyScreen(),
       ),
     ],
   );

@@ -10,8 +10,10 @@ class HomeScreen extends StatelessWidget {
 
       body: Padding(
         padding: const EdgeInsets.all(20),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+
           children: [
             const Text(
               "Welcome Back",
@@ -22,15 +24,19 @@ class HomeScreen extends StatelessWidget {
 
             Container(
               padding: const EdgeInsets.all(20),
+
               decoration: BoxDecoration(
                 color: Colors.indigo,
                 borderRadius: BorderRadius.circular(20),
               ),
+
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+
                     children: [
                       Text(
                         "Daily Lesson",
@@ -48,6 +54,21 @@ class HomeScreen extends StatelessWidget {
 
                   Icon(Icons.school, color: Colors.white, size: 50),
                 ],
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            SizedBox(
+              width: double.infinity,
+              height: 55,
+
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/vocabulary');
+                },
+
+                child: const Text("Start Learning"),
               ),
             ),
           ],
