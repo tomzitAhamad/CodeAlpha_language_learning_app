@@ -3,11 +3,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/user_entity.dart';
+import '../../../../core/services/firebase_service.dart';
 
 class AuthProvider extends ChangeNotifier {
   final AuthRepositoryImpl repository = AuthRepositoryImpl(
     FirebaseAuth.instance,
   );
+
+  final firebaseService = FirebaseService();
 
   UserEntity? currentUser;
 
@@ -38,6 +41,7 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
 
       currentUser = await repository.register(email, password);
+      await firebaseService.saveUserProfile(email: email);
 
       isLoading = false;
       notifyListeners();

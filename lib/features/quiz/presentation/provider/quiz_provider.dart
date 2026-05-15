@@ -6,9 +6,12 @@ import 'package:hive/hive.dart';
 
 import '../../data/repositories/quiz_repository_impl.dart';
 import '../../domain/entities/quiz_entity.dart';
+import '../../../../core/services/firebase_service.dart';
 
 class QuizProvider extends ChangeNotifier {
   final repository = QuizRepositoryImpl();
+
+  final firebaseService = FirebaseService();
 
   List<QuizEntity> quizzes = [];
 
@@ -68,8 +71,10 @@ class QuizProvider extends ChangeNotifier {
     });
   }
 
-  void saveScore() {
+  void saveScore() async {
     scoreBox.add(score);
+
+    await firebaseService.saveQuizScore(score);
 
     quizTimer?.cancel();
 

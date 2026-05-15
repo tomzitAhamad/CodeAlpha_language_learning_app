@@ -82,6 +82,31 @@ class _ProgressScreenState extends State<ProgressScreen> {
               ),
 
               const SizedBox(height: 20),
+              const SizedBox(height: 40),
+
+              Container(
+                padding: const EdgeInsets.all(20),
+
+                decoration: BoxDecoration(
+                  color: Colors.indigo,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+
+                child: const Row(
+                  children: [
+                    Icon(Icons.cloud_done, color: Colors.white, size: 40),
+
+                    SizedBox(width: 20),
+
+                    Expanded(
+                      child: Text(
+                        "Your learning progress is synced securely with Firebase Cloud.",
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
 
               ...provider.quizScores.map(
                 (score) => Container(

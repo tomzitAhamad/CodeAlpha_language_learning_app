@@ -3,9 +3,11 @@ import 'package:hive/hive.dart';
 
 import '../../data/repositories/flashcard_repository_impl.dart';
 import '../../domain/entities/flashcard_entity.dart';
+import '../../../../core/services/firebase_service.dart';
 
 class FlashcardProvider extends ChangeNotifier {
   final repository = FlashcardRepositoryImpl();
+  final firebaseService = FirebaseService();
 
   List<FlashcardEntity> flashcards = [];
 
@@ -37,8 +39,10 @@ class FlashcardProvider extends ChangeNotifier {
     }
   }
 
-  void markAsLearned(String word) {
+  void markAsLearned(String word) async {
     learnedBox.put(word, true);
+
+    await firebaseService.saveLearnedWord(word);
 
     notifyListeners();
   }

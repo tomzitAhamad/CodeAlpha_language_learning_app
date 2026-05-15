@@ -6,7 +6,7 @@ class FirebaseService {
 
   final FirebaseAuth auth = FirebaseAuth.instance;
 
-  String get userId => auth.currentUser!.uid;
+  String? get userId => FirebaseAuth.instance.currentUser?.uid;
 
   Future<void> saveLearnedWord(String word) async {
     await firestore
@@ -18,11 +18,9 @@ class FirebaseService {
   }
 
   Future<void> saveQuizScore(int score) async {
-    await firestore
-        .collection('users')
-        .doc(userId)
-        .collection('quiz_scores')
-        .add({'score': score, 'createdAt': DateTime.now().toString()});
+    if (userId == null) return;
+
+    await firestore.collection('scores').add({'userId': userId});
   }
 
   Future<void> saveUserProfile({required String email}) async {
